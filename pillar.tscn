@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1gxuiwmogmer"]
+
+[ext_resource type="Script" uid="uid://cppgey2pdh0wv" path="res://pillar.gd" id="1_rjv88"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s4roa"]
+height = 5.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rjv88"]
+height = 5.0
+radius = 0.6
+
+[node name="pillar" type="StaticBody3D"]
+disable_mode = 1
+script = ExtResource("1_rjv88")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("CylinderMesh_s4roa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CylinderShape3D_rjv88")
+
+[node name="enemytimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="timeout" from="enemytimer" to="." method="_on_enemytimer_timeout"]

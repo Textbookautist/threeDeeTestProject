@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://na2arooaynve"]
+
+[ext_resource type="Script" uid="uid://j8iysxx62gp2" path="res://cratepart.gd" id="1_8md13"]
+[ext_resource type="Texture2D" uid="uid://d2ntbuo77ulp2" path="res://crate.png" id="1_i4op1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8md13"]
+bounce = 0.4
+absorbent = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8md13"]
+albedo_texture = ExtResource("1_i4op1")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7wlu7"]
+material = SubResource("StandardMaterial3D_8md13")
+size = Vector3(1, 1, 0.01)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyje3"]
+custom_solver_bias = 1.0
+size = Vector3(1, 1, 0.01)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8md13"]
+radius = 5.0
+
+[node name="cratepart" type="RigidBody3D"]
+mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_8md13")
+script = ExtResource("1_8md13")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7wlu7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_oyje3")
+
+[node name="deathtimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detector"]
+shape = SubResource("SphereShape3D_8md13")
+
+[connection signal="timeout" from="deathtimer" to="." method="_on_deathtimer_timeout"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfh60vv5wpe6o"]
+
+[ext_resource type="Script" uid="uid://bcf8nksbjdv6m" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cbx31"]
+friction = 0.5
+bounce = 0.89
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbx31"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_x8fbi"]
+material = SubResource("StandardMaterial3D_cbx31")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_41u45"]
+
+[node name="ball" type="RigidBody3D"]
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_cbx31")
+script = ExtResource("1_x8fbi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_x8fbi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_41u45")

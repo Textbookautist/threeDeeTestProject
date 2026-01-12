@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://bhodfk7tajmjs"]
+
+[ext_resource type="Script" uid="uid://qdos7bfcqycl" path="res://enemy_1.gd" id="1_mbxyh"]
+[ext_resource type="AudioStream" uid="uid://ckrb1kuhr7wts" path="res://audio/729585__staticpony1__data-corruption-2.wav" id="2_pjquw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6rg8l"]
+height = 5.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mbxyh"]
+height = 5.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pjquw"]
+radius = 30.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pjquw"]
+height = 1.0
+radius = 1.0
+
+[node name="enemy1" type="CharacterBody3D"]
+script = ExtResource("1_mbxyh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CapsuleShape3D_6rg8l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("CapsuleMesh_mbxyh")
+
+[node name="detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detector"]
+shape = SubResource("SphereShape3D_pjquw")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_pjquw")
+autoplay = true
+max_distance = 10.0
+
+[node name="damager" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="damager"]
+shape = SubResource("CylinderShape3D_pjquw")
+
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
+[connection signal="body_entered" from="damager" to="." method="_on_damager_body_entered"]

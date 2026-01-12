@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://vv3mndh6kw0d"]
+
+[ext_resource type="Script" uid="uid://habuea11c3qf" path="res://gold_ingot.gd" id="1_xthik"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xthik"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arfmi"]
+albedo_color = Color(1, 1, 0, 1)
+metallic = 1.0
+metallic_specular = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_f6mic"]
+material = SubResource("StandardMaterial3D_arfmi")
+size = Vector3(0.3, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n568j"]
+size = Vector3(0.3, 0.2, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wcik5"]
+radius = 1.0
+
+[node name="goldIngot" type="RigidBody3D"]
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_xthik")
+script = ExtResource("1_xthik")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_f6mic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_n568j")
+
+[node name="detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detector"]
+shape = SubResource("SphereShape3D_wcik5")
+
+[connection signal="body_entered" from="detector" to="." method="_on_detector_body_entered"]

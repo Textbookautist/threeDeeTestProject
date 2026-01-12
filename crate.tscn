@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpe1srdeulq3f"]
+
+[ext_resource type="Script" uid="uid://ce7yh2xnccwm" path="res://crate.gd" id="1_mo0jf"]
+[ext_resource type="Texture2D" uid="uid://d2ntbuo77ulp2" path="res://crate.png" id="1_uep05"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mo0jf"]
+friction = 0.95
+rough = true
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mo0jf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mo0jf"]
+albedo_texture = ExtResource("1_uep05")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ggnq6"]
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("StandardMaterial3D_mo0jf")
+
+[node name="box" type="RigidBody3D"]
+mass = 6.0
+physics_material_override = SubResource("PhysicsMaterial_mo0jf")
+script = ExtResource("1_mo0jf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_mo0jf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ggnq6")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+visible = false
+texture = ExtResource("1_uep05")

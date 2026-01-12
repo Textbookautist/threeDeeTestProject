@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://3t2ls31io6ra"]
+
+[ext_resource type="Script" uid="uid://c5lnd5b0xeo7s" path="res://jumppad.gd" id="1_laror"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ai465"]
+albedo_color = Color(0.12949154, 0.3653825, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s47m4"]
+material = SubResource("StandardMaterial3D_ai465")
+top_radius = 3.0
+bottom_radius = 3.0
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d383q"]
+height = 1.0
+radius = 3.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_j5mgl"]
+
+[node name="jumppad" type="StaticBody3D"]
+script = ExtResource("1_laror")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_s47m4")
+
+[node name="detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_d383q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_j5mgl")
+disabled = true
+
+[connection signal="body_entered" from="detector" to="." method="_on_detector_body_entered"]

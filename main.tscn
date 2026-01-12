@@ -1,0 +1,83 @@
+[gd_scene load_steps=13 format=3 uid="uid://w0vtae3xdcai"]
+
+[ext_resource type="Script" uid="uid://3vb7mifrtkqb" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cm6jvo8ncxrfc" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dpe1srdeulq3f" path="res://crate.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b71an6lturrym" path="res://tile.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dfh60vv5wpe6o" path="res://ball.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://3t2ls31io6ra" path="res://jumppad.tscn" id="6_7mycd"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7dm0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(1, 0, 0.9137255, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+material = SubResource("StandardMaterial3D_ig7tw")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_0xm2m")
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_h2yge")
+
+[node name="plane" type="Node3D" parent="."]
+
+[node name="object" type="StaticBody3D" parent="plane"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="plane/object"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("WorldBoundaryShape3D_7dm0k")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="plane/object"]
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="tile" parent="plane" instance=ExtResource("2_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.413082, 13.21205, 9)
+
+[node name="player" parent="." instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.293846, 27.124146, 8.459595)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 39.347736, 0)
+light_energy = 16.0
+shadow_enabled = true
+omni_range = 4096.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ig7tw")
+
+[node name="RigidBody3D" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.93323, 33.85728, 12.164442)
+
+[node name="RigidBody3D4" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.460716, 23.842354, 13.974405)
+
+[node name="RigidBody3D2" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.63551, 35.59284, 12.814571)
+
+[node name="RigidBody3D3" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.09397, 26.255531, 22.709576)
+
+[node name="RigidBody3D5" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.450558, 36.550156, 17.808464)
+
+[node name="RigidBody3D6" parent="." instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.07588, 33.17613, 11.72171)
+
+[node name="ball" parent="." instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.205914, 60.627953, 14.00415)
+
+[node name="ball2" parent="." instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.70296, 51.621586, 24.585247)
+
+[node name="jumppad" parent="." instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 0)

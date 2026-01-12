@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://xhsgjx02houq"]
+
+[ext_resource type="Texture2D" uid="uid://dn4q5lyy0ab4a" path="res://dice.png" id="1_ju2fo"]
+[ext_resource type="Script" uid="uid://7kp5wut07usc" path="res://dice.gd" id="1_m4jp2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qu4n6"]
+friction = 0.5
+bounce = 0.33
+absorbent = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4jp2"]
+albedo_texture = ExtResource("1_ju2fo")
+
+[sub_resource type="BoxMesh" id="BoxMesh_qu4n6"]
+material = SubResource("StandardMaterial3D_m4jp2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xak8u"]
+
+[node name="dice" type="RigidBody3D"]
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_qu4n6")
+script = ExtResource("1_m4jp2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_qu4n6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_xak8u")
+
+[node name="sides" type="Node3D" parent="."]
+
+[node name="one" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+
+[node name="two" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="three" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="four" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="five" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="six" type="Node3D" parent="sides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
